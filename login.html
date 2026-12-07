@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Frescos del Campo</title>
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/login.js" defer></script>
+</head>
+<body>
+
+    <main class="login-contenedor">
+
+        <h1>🌿 Frescos del Campo</h1>
+        <h2>Panel administrativo</h2>
+        <p>Ingresa tus credenciales para continuar.</p>
+
+        <form id="form-login">
+
+            <label for="usuario">Usuario</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Contraseña</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Iniciar sesión</button>
+
+            <p id="mensaje-error" role="alert"></p>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

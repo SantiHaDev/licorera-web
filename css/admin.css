@@ -1,0 +1,195 @@
+
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================= */
+        :root {
+            --verde-primario: #1b4332;
+            --verde-secundario: #2d6a4f;
+            --fondo-claro: #f4f7f5;
+            --blanco: #ffffff;
+            --texto-oscuro: #1c2526;
+            --peligro: #d90429;
+            --peligro-claro: #ffe5ec;
+            --alerta: #f77f00;
+            --alerta-clara: #ffedd8;
+            --exito: #2b9348;
+            --exito-claro: #d8f3dc;
+            --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --radio-borde: 12px;
+            --transicion: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--fondo-claro);
+            color: var(--texto-oscuro);
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           CABECERA Y DISEÑO ESTRUCTURAL
+           ========================================= */
+        .header-principal {
+            background: linear-gradient(135deg, var(--verde-primario), var(--verde-secundario));
+            color: var(--blanco);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .header-principal h1 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+        .header-principal small { opacity: 0.85; }
+
+        .contenedor {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* CSS Grid: 2 Columnas (Formulario y Tabla) */
+        .layout-admin {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .layout-admin {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-card {
+            background: var(--blanco);
+            padding: 1.5rem;
+            border-radius: var(--radio-borde);
+            box-shadow: var(--sombra-suave);
+        }
+
+        /* =========================================
+           FORMULARIO
+           ========================================= */
+        .grupo-form {
+            margin-bottom: 1.2rem;
+        }
+
+        .grupo-form label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #444;
+        }
+
+        .grupo-form input, 
+        .grupo-form select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+        }
+
+        .grupo-form input:focus, 
+        .grupo-form select:focus {
+            border-color: var(--verde-secundario);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+        }
+
+        /* =========================================
+           BOTONES
+           ========================================= */
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primario { background: var(--verde-secundario); color: var(--blanco); width: 100%; }
+        .btn-primario:hover { background: var(--verde-primario); }
+        
+        .btn-secundario { background: #e9ecef; color: var(--texto-oscuro); width: 100%; margin-top: 0.5rem; }
+        .btn-secundario:hover { background: #dee2e6; }
+
+        .btn-peligro { background: var(--peligro); color: var(--blanco); }
+        .btn-peligro:hover { background: #b00020; }
+        
+        .btn-accion { padding: 0.4rem 0.8rem; font-size: 0.85rem; border-radius: 6px; margin: 0.2rem; }
+        .btn-editar { background: var(--alerta); color: var(--blanco); }
+
+        /* =========================================
+           TABLA DE INVENTARIO
+           ========================================= */
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--texto-oscuro);
+            font-weight: 700;
+            border-bottom: 2px solid #dee2e6;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .img-miniatura {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        /* =========================================
+           ETIQUETAS DE ESTADO (BADGES)
+           ========================================= */
+        .badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-fresco { background: var(--exito-claro); color: var(--exito); }
+        .badge-alerta { background: var(--alerta-clara); color: var(--alerta); }
+        .badge-vencido { background: var(--peligro-claro); color: var(--peligro); }
+        .badge-agotado { background: #e9ecef; color: #6c757d; }
+    

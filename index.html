@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frescos del Campo | Cliente Demo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="header-principal">
+        <div>
+            <h1>🌿 Frescos del Campo</h1>
+            <p>Productos perecederos con control de lote y frescura garantizada</p>
+        </div>
+        <div style="text-align: right; display: none;" id="info-simulacion">
+            <small>Vista Cliente Demo</small>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Barra de Búsqueda y Filtros -->
+        <section class="barra-filtros">
+            <div class="grupo-filtro">
+                <label for="buscador">Buscar Producto</label>
+                <input type="search" id="buscador" placeholder="Ej: Leche, Queso, Pollo...">
+            </div>
+            
+            <div class="grupo-filtro">
+                <label for="filtro-categoria">Filtrar por Categoría</label>
+                <select id="filtro-categoria">
+                    <option value="Todas">Todas las categorías</option>
+                    <option value="Lácteos">🥛 Lácteos</option>
+                    <option value="Cárnicos">🥩 Cárnicos</option>
+                    <option value="Frutas y Verduras">🍎 Frutas y Verduras</option>
+                    <option value="Panadería">🥐 Panadería</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Grid de Resultados -->
+        <section id="catalogo-cliente" class="grid-productos">
+            <!-- Las tarjetas se inyectarán aquí mediante JavaScript -->
+        </section>
+    </main>
+
+    <script src="js/tienda.js"></script>
+</body>
+</html>

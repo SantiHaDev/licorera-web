@@ -1,0 +1,16 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos temporales y registros
+*.log
+*.dump
+*.backup
+
+# Configuración local del editor
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
