@@ -63,10 +63,12 @@ function renderizarCarrito() {
         articulo.className = 'linea-carrito';
 
         articulo.innerHTML = `
-            <a class="linea-imagen" href="producto.html?id=${Number(producto.id)}">
-                <img src="${escaparHTML(imagenSegura(producto.imagen_url))}" alt="${escaparHTML(producto.nombre)}"
-                    onerror="this.onerror=null; this.src='recursos/img/botella-placeholder.svg';">
-            </a>
+            
+        <a class="linea-imagen" href="producto.html?id=${Number(producto.id)}">
+            <img src="${escaparHTML(imagenSegura(producto.imagen_url))}" 
+            alt="${escaparHTML(producto.nombre)}">
+        </a>
+
             <div class="linea-info">
                 <span class="categoria-label">${escaparHTML(producto.categoria)}</span>
                 <h3><a href="producto.html?id=${Number(producto.id)}">${escaparHTML(producto.nombre)}</a></h3>
@@ -159,10 +161,22 @@ formPedido.addEventListener('submit', async evento => {
     const boton = document.getElementById('pedido-enviar');
     boton.disabled = true;
 
-    try {
-        const respuesta = await fetch('api/pedidos.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+    
+try {
+    const cliente = await consultarSesionCompra();
+
+    if (!cliente.autenticado) {
+        errorPedido.textContent =
+            'Debes iniciar sesión antes de finalizar la compra';
+        return;
+    }
+
+    const respuesta = await fetch('api/pedidos.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': cliente.csrf_token
+        },
             body: JSON.stringify({
                 comprador: document.getElementById('pedido-comprador').value,
                 metodo_pago: document.getElementById('pedido-pago').value,
@@ -189,3 +203,29 @@ formPedido.addEventListener('submit', async evento => {
 });
 
 document.addEventListener('DOMContentLoaded', cargarCarrito);
+
+
+// Consultar la cuenta del cliente.
+async function consultarSesionCompra() {
+    const respuesta = await fetch('api/cliente.php', {
+        cache: 'no-store'
+    });
+
+    if (!respuesta.ok) {
+        throw new Error('No se pudo consultar la sesión');
+    }
+
+    const cliente = await respuesta.json();
+
+    document.getElementById('pedido-comprador').value =
+        cliente.autenticado ? cliente.nombre : '';
+
+    return cliente;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    consultarSesionCompra().catch(error => {
+        errorPedido.textContent = error.message;
+    });
+});
+

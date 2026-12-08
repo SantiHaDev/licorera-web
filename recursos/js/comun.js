@@ -11,8 +11,17 @@ function escaparHTML(valor) {
     })[caracter]);
 }
 
+
 function imagenSegura(valor) {
     const defecto = 'recursos/img/botella-placeholder.svg';
+
+    if (typeof valor !== 'string') {
+        return defecto;
+    }
+
+    if (/^recursos\/img\/[\w.-]+\.(jpg|jpeg|png|webp|svg|gif)$/i.test(valor)) {
+        return valor;
+    }
 
     try {
         const url = new URL(valor);
@@ -26,6 +35,7 @@ function imagenSegura(valor) {
 
     return defecto;
 }
+
 
 function formatoMoneda(valor) {
     return new Intl.NumberFormat('es-CO', {
@@ -86,3 +96,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const anio = document.getElementById('anio-actual');
     if (anio) anio.textContent = new Date().getFullYear();
 });
+
+
+// Sustituye las imágenes que no se pudieron cargar.
+document.addEventListener('error', evento => {
+    const imagen = evento.target;
+    const defecto = 'recursos/img/botella-placeholder.svg';
+
+    if (
+        imagen instanceof HTMLImageElement &&
+        imagen.getAttribute('src') !== defecto
+    ) {
+        imagen.src = defecto;
+    }
+}, true);
+

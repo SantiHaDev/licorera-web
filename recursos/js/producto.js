@@ -24,10 +24,12 @@ function renderizarDetalle(producto) {
 
     contenedorDetalle.innerHTML = `
         <article class="detalle-producto">
-            <figure class="detalle-imagen">
-                <img src="${escaparHTML(imagenSegura(producto.imagen_url))}" alt="${escaparHTML(producto.nombre)}"
-                    onerror="this.onerror=null; this.src='recursos/img/botella-placeholder.svg';">
-            </figure>
+            
+        <figure class="detalle-imagen">
+            <img src="${escaparHTML(imagenSegura(producto.imagen_url))}" 
+            alt="${escaparHTML(producto.nombre)}">
+        </figure>
+
 
             <div class="detalle-info">
                 <span class="categoria-label">${escaparHTML(producto.categoria)}</span>

@@ -91,7 +91,7 @@
                     <div class="fila-formulario">
                         <div class="grupo-form">
                             <label for="precio">Precio (COP)</label>
-                            <input type="number" step="100" min="0" id="precio" required placeholder="0">
+                            <input type="number" step="0.01" min="0" id="precio" required placeholder="0">
                         </div>
                         <div class="grupo-form">
                             <label for="stock">Existencias</label>
@@ -107,7 +107,8 @@
 
                     <div class="grupo-form">
                         <label for="imagen_url">Imagen del producto</label>
-                        <input type="url" id="imagen_url" placeholder="https://... (opcional)">
+                        <input type="text" id="imagen_url" maxlength="255"
+                        placeholder="URL o ruta local (opcional)">
                     </div>
 
                     <button type="submit" class="btn btn-primario" id="btn-guardar">Guardar producto <span aria-hidden="true">→</span></button>
@@ -145,9 +146,83 @@
                 </div>
             </section>
         </div>
+
+
+<section class="panel-card tabla-contenedor historial-pedidos"
+         aria-labelledby="titulo-pedidos">
+
+    <div class="titulo-panel titulo-inventario">
+        <div>
+            <span class="sobre-titulo">GESTIÓN DE PEDIDOS</span>
+            <h2 id="titulo-pedidos">Historial de pedidos</h2>
+            <p>Consulta las compras registradas.</p>
+        </div>
+
+        <button type="button" class="btn btn-editar"
+                id="btn-actualizar-pedidos">
+            Actualizar
+        </button>
+    </div>
+
+    <div class="tabla-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Pedido</th>
+                    <th scope="col">Comprador</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Método de pago</th>
+                    <th scope="col">Unidades</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-pedidos">
+                <tr>
+                    <td colspan="7" class="tabla-cargando">
+                        Cargando pedidos...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel-card tabla-contenedor historial-pedidos"
+         id="panel-detalle-pedido" hidden>
+
+    <div class="titulo-panel titulo-inventario">
+        <h2 id="titulo-detalle-pedido">Detalle del pedido</h2>
+
+        <button type="button" class="btn btn-editar"
+                id="btn-cerrar-detalle">
+            Cerrar
+        </button>
+    </div>
+
+    <div class="tabla-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Referencia</th>
+                    <th scope="col">Precio unitario</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-detalle-pedido"></tbody>
+        </table>
+    </div>
+</section>
+
+
         <footer class="admin-pie"><span>LICORERA · ADMINISTRACIÓN</span><span>Panel interno de inventario</span></footer>
     </main>
 
-    <script src="./recursos/js/admin.js?v=20261207-2"></script>
+    <script src="./recursos/js/admin.js?v=20261208-1"></script>
 </body>
 </html>

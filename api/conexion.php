@@ -1,10 +1,15 @@
+
 <?php
 
-$host = 'localhost';
-$port = '2026';
-$dbname = 'licorera';
-$user = 'postgres';
+// Configuración mediante variables de entorno.
+// Los valores predeterminados corresponden al desarrollo local.
+
+$host = getenv('LICORERA_DB_HOST') ?: 'localhost';
+$port = getenv('LICORERA_DB_PORT') ?: '2026';
+$dbname = getenv('LICORERA_DB_NAME') ?: 'licorera';
+$user = getenv('LICORERA_DB_USER') ?: 'postgres';
 $dbPassword = getenv('LICORERA_DB_PASSWORD');
+$sslmode = getenv('LICORERA_DB_SSLMODE') ?: 'prefer';
 
 try {
 
@@ -15,7 +20,7 @@ try {
     }
 
     $pdo = new PDO(
-        "pgsql:host=$host;port=$port;dbname=$dbname",
+        "pgsql:host=$host;port=$port;dbname=$dbname;sslmode=$sslmode",
         $user,
         $dbPassword,
         [

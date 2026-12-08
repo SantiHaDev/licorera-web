@@ -228,12 +228,165 @@ document.getElementById('btn-cerrar-sesion').addEventListener('click', async () 
     }
 });
 
+
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await verificarSesion()) return;
-    try { await cargarInventario(); }
-    catch (error) {
+
+    cargarPedidos();
+
+    try {
+        await cargarInventario();
+    } catch (error) {
         console.error(error);
         mostrarMensaje('No se pudo cargar el inventario: ' + error.message, true);
         tablaAdmin.innerHTML = '<tr><td colspan="7" class="tabla-cargando">No se pudo cargar el inventario. Revisa la conexión con la base de datos.</td></tr>';
     }
 });
+
+
+
+
+
+// Actualización automática del inventario.
+let actualizandoInventario = false;
+
+async function actualizarInventarioAutomatico() {
+    if (actualizandoInventario || !csrfToken || btnGuardar.disabled) {
+        return;
+    }
+
+    actualizandoInventario = true;
+
+    try {
+        await cargarInventario();
+    } catch (error) {
+        console.error('Error al actualizar inventario:', error);
+    } finally {
+        actualizandoInventario = false;
+    }
+}
+
+// Actualizar cada 5 segundos.
+setInterval(actualizarInventarioAutomatico, 5000);
+
+// Actualizar al regresar a la ventana.
+window.addEventListener('focus', actualizarInventarioAutomatico);
+
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        actualizarInventarioAutomatico();
+    }
+});
+
+
+// Consultar el inventario cada 5 segundos.
+setInterval(actualizarInventarioAutomatico, 5000);
+
+// Actualizar al regresar a la pestaña.
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        actualizarInventarioAutomatico();
+    }
+});
+
+
+// Gestión administrativa de pedidos.
+const tablaPedidos = document.getElementById('tabla-pedidos');
+const tablaDetalle = document.getElementById('tabla-detalle-pedido');
+const panelDetalle = document.getElementById('panel-detalle-pedido');
+
+async function cargarPedidos() {
+    try {
+        const pedidos = await solicitud('./api/pedidos.php');
+
+        if (pedidos.length === 0) {
+            tablaPedidos.innerHTML = `
+                <tr>
+                    <td colspan="7" class="tabla-cargando">
+                        No hay pedidos registrados.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        tablaPedidos.innerHTML = pedidos.map(pedido => `
+            <tr>
+                <td>#${Number(pedido.id)}</td>
+                <td>${escaparHTML(pedido.comprador)}</td>
+                <td>${escaparHTML(String(pedido.fecha).slice(0, 19))}</td>
+                <td>${escaparHTML(pedido.metodo_pago)}</td>
+                <td>${Number(pedido.unidades)}</td>
+                <td class="precio-tabla">
+                    ${formatoMoneda(pedido.total)}
+                </td>
+                <td>
+                    <button type="button" class="btn btn-editar"
+                            data-pedido="${Number(pedido.id)}">
+                        Ver detalle
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+
+    } catch (error) {
+        console.error(error);
+
+        tablaPedidos.innerHTML = `
+            <tr>
+                <td colspan="7" class="tabla-cargando">
+                    No se pudieron cargar los pedidos.
+                </td>
+            </tr>`;
+    }
+}
+
+async function cargarDetallePedido(id) {
+    try {
+        const detalle = await solicitud(
+            './api/pedidos.php?id=' + encodeURIComponent(id)
+        );
+
+        document.getElementById('titulo-detalle-pedido')
+            .textContent = 'Detalle del pedido #' + id;
+
+        tablaDetalle.innerHTML = detalle.map(producto => `
+            <tr>
+                <td>${escaparHTML(producto.producto_nombre)}</td>
+                <td>${escaparHTML(producto.categoria)}</td>
+                <td>${escaparHTML(producto.lote)}</td>
+                <td>${formatoMoneda(producto.precio_unitario)}</td>
+                <td>${Number(producto.cantidad)}</td>
+                <td class="precio-tabla">
+                    ${formatoMoneda(producto.subtotal)}
+                </td>
+            </tr>
+        `).join('');
+
+        panelDetalle.hidden = false;
+
+        panelDetalle.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+
+    } catch (error) {
+        mostrarMensaje(error.message, true);
+    }
+}
+
+tablaPedidos.addEventListener('click', evento => {
+    const boton = evento.target.closest('button[data-pedido]');
+
+    if (boton) {
+        cargarDetallePedido(Number(boton.dataset.pedido));
+    }
+});
+
+document.getElementById('btn-actualizar-pedidos')
+    .addEventListener('click', cargarPedidos);
+
+document.getElementById('btn-cerrar-detalle')
+    .addEventListener('click', () => {
+        panelDetalle.hidden = true;
+    });
+

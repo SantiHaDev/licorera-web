@@ -9,3 +9,6 @@ require_once __DIR__ . '/dao/AdministradorDAO.php';
 require_once __DIR__ . '/controladores/ProductoControlador.php';
 require_once __DIR__ . '/controladores/PedidoControlador.php';
 require_once __DIR__ . '/controladores/AuthControlador.php';
+require_once __DIR__ . '/modelos/Cliente.php';
+require_once __DIR__ . '/dao/ClienteDAO.php';
+require_once __DIR__ . '/controladores/ClienteControlador.php';

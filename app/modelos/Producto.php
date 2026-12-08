@@ -45,11 +45,27 @@ class Producto {
         if (!is_string($imagen)) {
             throw new InvalidArgumentException('La URL de la imagen no es válida');
         }
-        $imagen = trim($imagen);
-        if ($imagen !== '' && (strlen($imagen) > 255 || !filter_var($imagen, FILTER_VALIDATE_URL) ||
-            !in_array(strtolower(parse_url($imagen, PHP_URL_SCHEME) ?? ''), ['http', 'https'], true))) {
-            throw new InvalidArgumentException('La URL de la imagen no es válida');
-        }
+        
+$imagen = trim($imagen);
+
+$esLocal = preg_match(
+    '~^recursos/img/[\w.-]+\.(jpg|jpeg|png|webp|svg|gif)$~iD',
+    $imagen
+);
+
+$esExterna = filter_var($imagen, FILTER_VALIDATE_URL) &&
+    in_array(
+        strtolower(parse_url($imagen, PHP_URL_SCHEME) ?? ''),
+        ['http', 'https'],
+        true
+    );
+
+if ($imagen !== '' && (
+    strlen($imagen) > 255 || (!$esLocal && !$esExterna)
+)) {
+    throw new InvalidArgumentException('La ruta de la imagen no es válida');
+}
+
 
         $this->nombre = trim($nombre);
         $this->descripcion = trim($descripcion);

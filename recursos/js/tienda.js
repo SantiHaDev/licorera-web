@@ -94,8 +94,7 @@ function renderizarProductos(listaProductos) {
                 <img
                     src="${escaparHTML(imagenSegura(producto.imagen_url))}"
                     alt="${escaparHTML(producto.nombre)}"
-                    loading="lazy"
-                    onerror="this.onerror=null; this.src='recursos/img/botella-placeholder.svg';"
+                    loading="lazy"   
                 >
             </a>
             <div class="tarjeta-cuerpo">
@@ -152,7 +151,7 @@ selectCategoria.addEventListener('change', filtrarCatalogo);
 document.addEventListener('DOMContentLoaded', cargarProductos);
 
 // El catálogo se actualiza solo: cada 20 segundos y al volver a la pestaña.
-setInterval(cargarProductos, 20000);
+setInterval(cargarProductos, 5000);
 document.addEventListener('visibilitychange', () => {
     if (!document.hidden) cargarProductos();
 });

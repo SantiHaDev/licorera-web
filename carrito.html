@@ -56,10 +56,18 @@
                 <p class="resumen-total">Total <strong id="carrito-total">$0</strong></p>
 
                 <form id="form-pedido" novalidate>
-                    <div class="grupo-compra">
-                        <label for="pedido-comprador">Nombre del comprador</label>
-                        <input type="text" id="pedido-comprador" maxlength="80" required placeholder="Tu nombre completo" autocomplete="name">
-                    </div>
+                    
+            <div class="grupo-compra">
+                <label for="pedido-comprador">Nombre del comprador</label>
+
+                <input type="text" id="pedido-comprador"
+                readonly placeholder="Inicia sesión en tu cuenta">
+
+                <a class="enlace-texto" href="./cliente.html">
+                    Acceder a mi cuenta
+                </a>
+            </div>
+
                     <div class="grupo-compra">
                         <label for="pedido-pago">Método de pago (simulado)</label>
                         <select id="pedido-pago" required>

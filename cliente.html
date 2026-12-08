@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta | Licorera</title>
+    <link rel="stylesheet" href="/recursos/css/login.css?v=20261208-2">
+    <script src="/recursos/js/cliente.js?v=20261208-2" defer></script>
+</head>
+<body>
+    <main class="login-pagina">
+        <section class="login-lateral">
+            <a class="marca marca-clara" href="./index.html">
+                <span class="marca-simbolo" aria-hidden="true">L</span>
+                <span class="marca-texto">
+                    <strong>LICORERA</strong>
+                    <small>CATÁLOGO &amp; SELECCIÓN</small>
+                </span>
+            </a>
+
+            <div class="login-lateral-contenido">
+                <span class="sobre-titulo">MI CUENTA</span>
+                <h1>Bienvenido a <em>Licorera.</em></h1>
+                <p>Accede a tu cuenta personal.</p>
+            </div>
+
+            <div class="login-lateral-pie">
+                LICORERA · ÁREA DE CLIENTES
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-panel-marca">
+                <span class="sobre-titulo">ACCESO DE CLIENTES</span>
+                <h2 id="titulo-cliente">Iniciar sesión</h2>
+            </div>
+
+            <form id="form-login">
+                <div class="grupo-login" id="grupo-nombre" hidden>
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre"
+                        maxlength="80" autocomplete="name">
+                </div>
+
+                <div class="grupo-login">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo"
+                        maxlength="150"
+                        autocomplete="email" required>
+                </div>
+
+                <div class="grupo-login">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password"
+                        minlength="8" maxlength="72"
+                        autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" id="btn-login" disabled>
+                    Iniciar sesión
+                </button>
+
+                <button type="button" class="boton-cuenta"
+                        id="btn-cambiar-modo">
+                    ¿No tienes cuenta? Regístrate
+                </button>
+            </form>
+
+            <section id="cuenta-activa" hidden>
+                <h2 id="saludo-cliente"></h2>
+                <p id="correo-cliente"></p>
+
+                <button type="button" class="boton-cuenta"
+                        id="btn-cerrar-sesion">
+                    Cerrar sesión
+                </button>
+            </section>
+
+            <p id="mensaje-error" role="alert"></p>
+
+            <a class="volver-inicio" href="./index.html">
+                ← Volver al catálogo
+            </a>
+        </section>
+    </main>
+</body>
+</html>

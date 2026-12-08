@@ -131,3 +131,12 @@ td small { color: #8e817a; font-size: .68rem; }
 }
 @media (max-width: 390px) { .fila-formulario { grid-template-columns: 1fr; gap: 0; } }
 .grupo-form textarea { font-family: inherit; resize: vertical; }
+
+/* Historial administrativo de pedidos */
+.historial-pedidos {
+    margin-top: 22px;
+}
+
+.historial-pedidos[hidden] {
+    display: none;
+}
