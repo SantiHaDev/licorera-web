@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="Silueta decorativa de una botella">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#203c31"/>
+      <stop offset=".48" stop-color="#42664f"/>
+      <stop offset="1" stop-color="#152a22"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" x2="1">
+      <stop offset="0" stop-color="#6b2439"/>
+      <stop offset=".5" stop-color="#94445a"/>
+      <stop offset="1" stop-color="#5a1d30"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="210" cy="278" rx="112" ry="15" fill="#4b302c" opacity=".13"/>
+  <rect x="181" y="35" width="58" height="32" rx="5" fill="#a78550"/>
+  <path d="M188 67h44v48c0 10 35 24 42 47l4 100c0 17-12 26-28 26h-84c-16 0-28-9-28-26l4-100c7-23 42-37 42-47z" fill="url(#glass)" stroke="#b99a68" stroke-width="3"/>
+  <path d="M153 162h114v82H153z" fill="url(#label)" stroke="#d7bd8c" stroke-width="2"/>
+  <path d="M166 176h88M166 230h88" stroke="#d7bd8c" stroke-width="1.5" opacity=".85"/>
+  <text x="210" y="207" fill="#f0dfbd" text-anchor="middle" font-family="Georgia,serif" font-size="16" letter-spacing="3">LICORERA</text>
+  <path d="M166 92c-7 30-17 45-20 69" fill="none" stroke="#fff" stroke-width="5" opacity=".12" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171214">
+    <meta name="description" content="Revisa los productos de tu carrito y simula la finalización de la compra.">
+    <title>Carrito de compras | Licorera</title>
+    <link rel="stylesheet" href="./recursos/css/estilos.css?v=20261207-5">
+    <script src="./recursos/js/comun.js?v=20261207-5" defer></script>
+    <script src="./recursos/js/carrito.js?v=20261207-5" defer></script>
+</head>
+<body>
+    <div class="aviso-superior">
+        <span>CATÁLOGO PARA MAYORES DE EDAD</span>
+        <span>Catálogo informativo para mayores de edad</span>
+    </div>
+
+    <header class="header-principal">
+        <a class="marca" href="./index.html" aria-label="Inicio de Licorera">
+            <span class="marca-simbolo" aria-hidden="true">L</span>
+            <span class="marca-texto">
+                <strong>LICORERA</strong>
+                <small>CATÁLOGO &amp; SELECCIÓN</small>
+            </span>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+            <a href="./index.html#catalogo">Catálogo</a>
+            <a href="./index.html#nosotros">Nosotros</a>
+            <a class="enlace-carrito" href="./carrito.html">Carrito <span class="contador-carrito">0</span></a>
+            <a class="enlace-admin" href="./login.html">Acceso administrativo <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="contenedor seccion-carrito">
+        <div class="encabezado-seccion no-imprimir">
+            <div>
+                <span class="sobre-titulo">TU PEDIDO</span>
+                <h1 class="titulo-pagina">Carrito de compras</h1>
+                <p>Revisa las cantidades y finaliza la compra. El pago es una simulación: no se realiza ningún cobro.</p>
+            </div>
+        </div>
+
+        <div class="carrito-layout" id="carrito-contenido">
+            <section class="carrito-lista" aria-labelledby="titulo-lineas">
+                <h2 class="solo-lectores" id="titulo-lineas">Productos en el carrito</h2>
+                <div id="carrito-lineas" aria-live="polite">
+                    <p class="estado-carga">Cargando carrito...</p>
+                </div>
+            </section>
+
+            <section class="carrito-resumen" aria-labelledby="titulo-resumen">
+                <span class="sobre-titulo">RESUMEN</span>
+                <h2 id="titulo-resumen">Finalizar compra</h2>
+                <p class="resumen-total">Total <strong id="carrito-total">$0</strong></p>
+
+                <form id="form-pedido" novalidate>
+                    <div class="grupo-compra">
+                        <label for="pedido-comprador">Nombre del comprador</label>
+                        <input type="text" id="pedido-comprador" maxlength="80" required placeholder="Tu nombre completo" autocomplete="name">
+                    </div>
+                    <div class="grupo-compra">
+                        <label for="pedido-pago">Método de pago (simulado)</label>
+                        <select id="pedido-pago" required>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Tarjeta">Tarjeta</option>
+                            <option value="Transferencia">Transferencia</option>
+                        </select>
+                    </div>
+                    <label class="compra-edad">
+                        <input type="checkbox" id="pedido-edad" required>
+                        <span>Confirmo que soy mayor de edad.</span>
+                    </label>
+                    <p class="compra-error" id="pedido-error" role="alert"></p>
+                    <button type="submit" class="boton-dorado boton-compra" id="pedido-enviar">Finalizar compra</button>
+                </form>
+            </section>
+        </div>
+
+        <section id="recibo-seccion" aria-labelledby="titulo-recibo" hidden></section>
+    </main>
+
+    <footer class="pie-pagina">
+        <a class="marca marca-pie" href="./index.html">
+            <span class="marca-simbolo" aria-hidden="true">L</span>
+            <span class="marca-texto"><strong>LICORERA</strong><small>CATÁLOGO &amp; SELECCIÓN</small></span>
+        </a>
+        <p>Venta y consumo de bebidas alcohólicas exclusivamente para mayores de edad. Consume con responsabilidad.</p>
+        <span class="pie-derechos">© <span id="anio-actual">2026</span> · Todos los derechos reservados</span>
+    </footer>
+</body>
+</html>

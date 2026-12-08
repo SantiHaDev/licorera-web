@@ -3,45 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión - Frescos del Campo</title>
-    <link rel="stylesheet" href="css/login.css">
-    <script src="js/login.js" defer></script>
+    <meta name="theme-color" content="#171214">
+    <title>Acceso exclusivo para administradores | Licorera</title>
+    <link rel="stylesheet" href="./recursos/css/login.css?v=20261207-2">
+    <script src="./recursos/js/login.js?v=20261207-3" defer></script>
 </head>
 <body>
+    <main class="login-pagina">
+        <section class="login-lateral" aria-label="Identidad de la licorera">
+            <a class="marca marca-clara" href="./index.html" aria-label="Volver al catálogo">
+                <span class="marca-simbolo" aria-hidden="true">L</span>
+                <span class="marca-texto"><strong>LICORERA</strong><small>CATÁLOGO &amp; SELECCIÓN</small></span>
+            </a>
+            <div class="login-lateral-contenido">
+                <span class="sobre-titulo">ACCESO EXCLUSIVO PARA ADMINISTRADORES</span>
+                <h1>El control de tu inventario, <em>en un solo lugar.</em></h1>
+                <p>Accede al panel privado para registrar productos, actualizar precios y revisar existencias.</p>
+            </div>
+            <div class="login-sello"><strong>18+</strong><span>Acceso<br>administrativo</span></div>
+            <div class="login-lateral-pie">LICORERA <span>·</span> PANEL PRIVADO</div>
+        </section>
 
-    <main class="login-contenedor">
+        <section class="login-panel">
+            <div class="login-panel-marca">
+                <span class="sobre-titulo">BIENVENIDO DE NUEVO</span>
+                <h2>Acceso administrativo</h2>
+                <p>Ingresa con la cuenta de administrador autorizada. No hay registro ni cuentas para clientes.</p>
+            </div>
 
-        <h1>🌿 Frescos del Campo</h1>
-        <h2>Panel administrativo</h2>
-        <p>Ingresa tus credenciales para continuar.</p>
+            <form id="form-login">
+                <div class="grupo-login">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" name="usuario" autocomplete="username" placeholder="Tu usuario" required>
+                </div>
 
-        <form id="form-login">
+                <div class="grupo-login">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                </div>
 
-            <label for="usuario">Usuario</label>
-            <input
-                type="text"
-                id="usuario"
-                name="usuario"
-                autocomplete="username"
-                required
-            >
+                <button type="submit" id="btn-login">Ingresar como administrador <span aria-hidden="true">→</span></button>
+                <p id="mensaje-error" role="alert" aria-live="polite"></p>
+            </form>
 
-            <label for="password">Contraseña</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button type="submit">Iniciar sesión</button>
-
-            <p id="mensaje-error" role="alert"></p>
-
-        </form>
-
+            <a class="volver-inicio" href="./index.html">← Volver al catálogo</a>
+            <p class="login-seguridad">Área privada para administradores autorizados. No compartas tus credenciales.</p>
+        </section>
     </main>
-
 </body>
 </html>

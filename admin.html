@@ -3,101 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel CRUD | Control de Perecederos</title>
-    <link rel="stylesheet" href="css/admin.css">
+    <meta name="theme-color" content="#171214">
+    <title>Inventario | Licorera</title>
+    <link rel="stylesheet" href="./recursos/css/admin.css?v=20261207-2">
 </head>
 <body>
-
     <header class="header-principal">
-        <div>
-            <h1>⚙️ Panel de Control de Perecederos (CRUD)</h1>
-            <small>Gestión de lotes, stock y control de fechas de caducidad</small>
+        <a class="marca" href="./index.html" aria-label="Ir al catálogo de la licorera">
+            <span class="marca-simbolo" aria-hidden="true">L</span>
+            <span class="marca-texto"><strong>LICORERA</strong><small>GESTIÓN DE INVENTARIO</small></span>
+        </a>
+        <div class="admin-encabezado-centro">
+            <span class="sobre-titulo">ÁREA PRIVADA · ADMINISTRACIÓN</span>
+            <h1>Panel de inventario</h1>
+            <p>Organiza tus referencias y mantén las existencias al día.</p>
         </div>
-        <button class="btn btn-peligro" id="btn-cerrar-sesion">
-        Cerrar Sesión
-        </button>  
+        <button class="btn btn-peligro" id="btn-cerrar-sesion" type="button">Cerrar sesión <span aria-hidden="true">↗</span></button>
     </header>
 
     <main class="contenedor layout-admin">
-        
-        <!-- COLUMNA IZQUIERDA: Formulario CRUD -->
-        <aside class="panel-card">
-            <h3 id="titulo-form" style="margin-bottom:1.5rem; color:var(--verde-primario); border-bottom: 2px solid #eee; padding-bottom: 0.5rem;">
-                ➕ Registrar Producto
-            </h3>
-            <form id="form-producto">
-                <!-- Campo oculto para saber si estamos creando o editando -->
-                <input type="hidden" id="producto-id">
-                
-                <div class="grupo-form">
-                    <label for="nombre">Nombre del Producto</label>
-                    <input type="text" id="nombre" required placeholder="Ej: Leche Entera 1L">
-                </div>
-                
-                <div class="grupo-form">
-                    <label for="categoria">Categoría</label>
-                    <select id="categoria" required>
-                        <option value="Lácteos">Lácteos</option>
-                        <option value="Cárnicos">Cárnicos</option>
-                        <option value="Frutas y Verduras">Frutas y Verduras</option>
-                        <option value="Panadería">Panadería</option>
-                    </select>
-                </div>
-                
-                <div class="grupo-form">
-                    <label for="lote">Código de Lote</label>
-                    <input type="text" id="lote" required placeholder="Ej: LT-2026-05">
-                </div>
-                
-                <div style="display:flex; gap:1rem;">
-                    <div class="grupo-form" style="flex:1;">
-                        <label for="precio">Precio Unitario ($)</label>
-                        <input type="number" step="100" min="0" id="precio" required>
-                    </div>
-                    <div class="grupo-form" style="flex:1;">
-                        <label for="stock">Stock Actual</label>
-                        <input type="number" min="0" id="stock" required>
-                    </div>
-                </div>
-                
-                <div class="grupo-form">
-                    <label for="fecha_vencimiento">Fecha de Vencimiento</label>
-                    <input type="date" id="fecha_vencimiento" required>
-                </div>
-                
-                <div class="grupo-form">
-                    <label for="imagen_url">URL de Imagen (Opcional)</label>
-                    <input type="url" id="imagen_url" placeholder="https://ejemplo.com/img.jpg">
-                </div>
-
-                <button type="submit" class="btn btn-primario" id="btn-guardar">💾 Guardar Registro</button>
-                <button type="button" class="btn btn-secundario" id="btn-cancelar" style="display:none;">❌ Cancelar Edición</button>
-            </form>
-        </aside>
-
-        <!-- COLUMNA DERECHA: Tabla de Datos -->
-        <section class="panel-card tabla-contenedor">
-            <h3 style="margin-bottom:1rem; color:var(--texto-oscuro);">📋 Inventario General en Base de Datos</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Categoría / Lote</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Vencimiento</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tabla-admin">
-                    <!-- Filas generadas por JavaScript -->
-                </tbody>
-            </table>
+        <section class="bienvenida-admin">
+            <div>
+                <span class="sobre-titulo">RESUMEN DE LA LICORERA</span>
+                <h2>Tu inventario, <em>en orden.</em></h2>
+                <p>Consulta el estado de las referencias y actualiza la información desde un solo lugar.</p>
+            </div>
+            <div class="resumen-grid" aria-live="polite">
+                <article class="resumen-card">
+                    <span class="resumen-icono" aria-hidden="true">▤</span>
+                    <div><small>Referencias</small><strong id="total-referencias">0</strong></div>
+                </article>
+                <article class="resumen-card">
+                    <span class="resumen-icono" aria-hidden="true">◈</span>
+                    <div><small>Unidades en inventario</small><strong id="total-unidades">0</strong></div>
+                </article>
+                <article class="resumen-card">
+                    <span class="resumen-icono" aria-hidden="true">!</span>
+                    <div><small>Agotados</small><strong id="total-agotados">0</strong></div>
+                </article>
+            </div>
         </section>
 
+        <p id="mensaje-admin" class="mensaje-admin" role="status" aria-live="polite"></p>
+
+        <div class="contenido-admin">
+            <section class="panel-card formulario-card" aria-labelledby="titulo-form">
+                <div class="titulo-panel">
+                    <span class="sobre-titulo">GESTIÓN DE PRODUCTOS</span>
+                    <h2 id="titulo-form">Registrar producto</h2>
+                    <p>Agrega una referencia o modifica sus datos.</p>
+                </div>
+
+                <form id="form-producto">
+                    <input type="hidden" id="producto-id">
+
+                    <div class="grupo-form">
+                        <label for="nombre">Nombre del producto</label>
+                        <input type="text" id="nombre" required maxlength="100" placeholder="Ej. Aguardiente tradicional">
+                    </div>
+
+                    <div class="grupo-form">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" rows="3" maxlength="500" placeholder="Características del producto (opcional)"></textarea>
+                    </div>
+
+                    <div class="grupo-form">
+                        <label for="categoria">Categoría</label>
+                        <select id="categoria" required>
+                            <option value="Aguardiente">Aguardiente</option>
+                            <option value="Ron">Ron</option>
+                            <option value="Whisky">Whisky</option>
+                            <option value="Vodka">Vodka</option>
+                            <option value="Tequila">Tequila</option>
+                            <option value="Ginebra">Ginebra</option>
+                            <option value="Vinos">Vinos</option>
+                            <option value="Cervezas">Cervezas</option>
+                            <option value="Aperitivos">Aperitivos</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-form">
+                        <label for="lote">Código de referencia / lote</label>
+                        <input type="text" id="lote" required maxlength="30" placeholder="Código interno">
+                    </div>
+
+                    <div class="fila-formulario">
+                        <div class="grupo-form">
+                            <label for="precio">Precio (COP)</label>
+                            <input type="number" step="100" min="0" id="precio" required placeholder="0">
+                        </div>
+                        <div class="grupo-form">
+                            <label for="stock">Existencias</label>
+                            <input type="number" min="0" step="1" id="stock" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="grupo-form">
+                        <label for="fecha_vencimiento">Vencimiento (si aplica)</label>
+                        <input type="date" id="fecha_vencimiento">
+                        <small class="ayuda-campo">Déjalo vacío cuando el producto no tenga una fecha de vencimiento que registrar.</small>
+                    </div>
+
+                    <div class="grupo-form">
+                        <label for="imagen_url">Imagen del producto</label>
+                        <input type="url" id="imagen_url" placeholder="https://... (opcional)">
+                    </div>
+
+                    <button type="submit" class="btn btn-primario" id="btn-guardar">Guardar producto <span aria-hidden="true">→</span></button>
+                    <button type="button" class="btn btn-secundario" id="btn-cancelar" hidden>Cancelar edición</button>
+                </form>
+            </section>
+
+            <section class="panel-card tabla-contenedor" aria-labelledby="titulo-tabla">
+                <div class="titulo-panel titulo-inventario">
+                    <div>
+                        <span class="sobre-titulo">CONTROL DE EXISTENCIAS</span>
+                        <h2 id="titulo-tabla">Productos registrados</h2>
+                        <p>Los cambios se reflejan aquí automáticamente al guardar.</p>
+                    </div>
+                    <span class="etiqueta-inventario"><span class="punto-activo"></span> INVENTARIO</span>
+                </div>
+
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Categoría / referencia</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Existencias</th>
+                                <th scope="col">Vencimiento</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-admin">
+                            <tr><td colspan="7" class="tabla-cargando">Cargando inventario...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <footer class="admin-pie"><span>LICORERA · ADMINISTRACIÓN</span><span>Panel interno de inventario</span></footer>
     </main>
 
-    <script src="js/admin.js"></script>
+    <script src="./recursos/js/admin.js?v=20261207-2"></script>
 </body>
 </html>

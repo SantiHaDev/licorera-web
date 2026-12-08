@@ -2,15 +2,15 @@
 
 $host = 'localhost';
 $port = '2026';
-$dbname = 'tienda_perecederos';
+$dbname = 'licorera';
 $user = 'postgres';
-$dbPassword = getenv('FRESCOS_DB_PASSWORD');
+$dbPassword = getenv('LICORERA_DB_PASSWORD');
 
 try {
 
     if ($dbPassword === false || $dbPassword === '') {
         throw new RuntimeException(
-            'Falta configurar FRESCOS_DB_PASSWORD'
+            'Falta configurar LICORERA_DB_PASSWORD'
         );
     }
 

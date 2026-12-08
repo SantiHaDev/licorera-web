@@ -3,47 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Frescos del Campo | Cliente Demo</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <meta name="theme-color" content="#171214">
+    <meta name="description" content="Catálogo e inventario de licorera. Información dirigida exclusivamente a personas mayores de edad.">
+    <title>Licorera | Catálogo</title>
+    <link rel="stylesheet" href="./recursos/css/estilos.css?v=20261207-5">
+    <script src="./recursos/js/comun.js?v=20261207-5" defer></script>
+    <script src="./recursos/js/tienda.js?v=20261207-5" defer></script>
 </head>
 <body>
+    <div class="aviso-superior">
+        <span>CATÁLOGO PARA MAYORES DE EDAD</span>
+        <span>Catálogo informativo para mayores de edad</span>
+    </div>
 
     <header class="header-principal">
-        <div>
-            <h1>🌿 Frescos del Campo</h1>
-            <p>Productos perecederos con control de lote y frescura garantizada</p>
-        </div>
-        <div style="text-align: right; display: none;" id="info-simulacion">
-            <small>Vista Cliente Demo</small>
-        </div>
+        <a class="marca" href="./index.html" aria-label="Inicio de Licorera">
+            <span class="marca-simbolo" aria-hidden="true">L</span>
+            <span class="marca-texto">
+                <strong>LICORERA</strong>
+                <small>CATÁLOGO &amp; SELECCIÓN</small>
+            </span>
+        </a>
+
+        <nav class="navegacion-principal" aria-label="Navegación principal">
+            <a href="#catalogo">Catálogo</a>
+            <a href="#nosotros">Nosotros</a>
+            <a class="enlace-carrito" href="./carrito.html">Carrito <span class="contador-carrito">0</span></a>
+            <a class="enlace-admin" href="./login.html">Acceso administrativo <span aria-hidden="true">↗</span></a>
+        </nav>
     </header>
 
-    <main class="contenedor">
-        <!-- Barra de Búsqueda y Filtros -->
-        <section class="barra-filtros">
-            <div class="grupo-filtro">
-                <label for="buscador">Buscar Producto</label>
-                <input type="search" id="buscador" placeholder="Ej: Leche, Queso, Pollo...">
+    <main>
+        <section class="hero-licorera" aria-labelledby="titulo-hero">
+            <div class="hero-contenido">
+                <span class="etiqueta-dorada"><span></span> INVENTARIO Y CATÁLOGO</span>
+                <h1 id="titulo-hero">Una selección<br>con carácter.</h1>
+                <p>Explora nuestro catálogo de referencias y consulta la disponibilidad de cada producto en un espacio claro y organizado.</p>
+                <a class="boton-dorado" href="#catalogo">Explorar catálogo <span aria-hidden="true">↓</span></a>
+                <small class="hero-nota">Información dirigida exclusivamente a personas mayores de edad.</small>
             </div>
-            
-            <div class="grupo-filtro">
-                <label for="filtro-categoria">Filtrar por Categoría</label>
-                <select id="filtro-categoria">
-                    <option value="Todas">Todas las categorías</option>
-                    <option value="Lácteos">🥛 Lácteos</option>
-                    <option value="Cárnicos">🥩 Cárnicos</option>
-                    <option value="Frutas y Verduras">🍎 Frutas y Verduras</option>
-                    <option value="Panadería">🥐 Panadería</option>
-                </select>
+
+            <div class="hero-visual" role="group" aria-label="Productos destacados">
+                <div class="aro aro-uno" aria-hidden="true"></div>
+                <div class="aro aro-dos" aria-hidden="true"></div>
+                <img class="foto-hero foto-hero-uno" src="recursos/img/aguardiente-antioqueno-real.jpg" alt="Aguardiente Antioqueño Real" >
+                <img class="foto-hero foto-hero-dos" src="recursos/img/ron-viejo-de-caldas.jpg" alt="Ron Viejo de Caldas León Dormido" >
+                <div class="hero-sello" aria-hidden="true">18<span>+</span></div>
             </div>
+            <div class="hero-linea"></div>
         </section>
 
-        <!-- Grid de Resultados -->
-        <section id="catalogo-cliente" class="grid-productos">
-            <!-- Las tarjetas se inyectarán aquí mediante JavaScript -->
+        <section class="franja-datos" id="nosotros" aria-label="Información de la licorera">
+            <div><span class="dato-icono" aria-hidden="true">✦</span><span><strong>Catálogo organizado</strong><small>Referencias por categoría</small></span></div>
+            <div><span class="dato-icono" aria-hidden="true">◈</span><span><strong>Inventario actualizado</strong><small>Consulta de existencias</small></span></div>
+            <div><span class="dato-icono" aria-hidden="true">18+</span><span><strong>Consumo responsable</strong><small>Solo para personas adultas</small></span></div>
+        </section>
+
+        <section class="contenedor seccion-catalogo" id="catalogo">
+            <div class="encabezado-seccion">
+                <div>
+                    <span class="sobre-titulo">DESCUBRE EL INVENTARIO</span>
+                    <h2>Nuestro catálogo</h2>
+                    <p>Busca una referencia o selecciona una categoría para consultar el inventario.</p>
+                </div>
+                <span class="contador-catalogo" id="total-productos">Cargando referencias...</span>
+            </div>
+
+            <section class="barra-filtros" role="search" aria-label="Buscar y filtrar el catálogo">
+                <div class="grupo-filtro grupo-busqueda">
+                    <label for="buscador">Buscar referencia</label>
+                    <div class="campo-con-icono">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="buscador" placeholder="Escribe el nombre de un producto...">
+                    </div>
+                </div>
+                <div class="grupo-filtro grupo-categoria">
+                    <label for="filtro-categoria">Categoría</label>
+                    <select id="filtro-categoria">
+                        <option value="Todas">Todas las categorías</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="catalogo-cliente" class="grid-productos" aria-live="polite">
+                <div class="estado-carga">Preparando catálogo...</div>
+            </section>
         </section>
     </main>
 
-    <script src="js/tienda.js"></script>
+    <footer class="pie-pagina">
+        <a class="marca marca-pie" href="./index.html">
+            <span class="marca-simbolo" aria-hidden="true">L</span>
+            <span class="marca-texto"><strong>LICORERA</strong><small>CATÁLOGO &amp; SELECCIÓN</small></span>
+        </a>
+        <p>Venta y consumo de bebidas alcohólicas exclusivamente para mayores de edad. Consume con responsabilidad.</p>
+        <span class="pie-derechos">© <span id="anio-actual">2026</span> · Todos los derechos reservados</span>
+    </footer>
 </body>
 </html>
