@@ -1,0 +1,29 @@
+PROYECTO FINAL — LICORERA WEB
+Taller II — Ingeniería Informática
+
+INTEGRANTES
+- Santiago León León
+- Alejandro Arbelaez
+- Camila Henao Macias
+
+APLICACIÓN WEB
+https://licorera-web.onrender.com/
+
+REPOSITORIO GITHUB
+https://github.com/SantiHaDev/licorera-web
+
+ACCESO ADMINISTRATIVO
+URL: https://licorera-web.onrender.com/login.html
+Usuario: admin
+Contraseña: demo
+
+ACCESO DEL CLIENTE
+URL: https://licorera-web.onrender.com/cliente.html
+Correo: [Correo del cliente de prueba]
+Contraseña: [Contraseña del cliente de prueba]
+
+OBSERVACIONES
+- La aplicación está desplegada en Render.
+- La base de datos PostgreSQL está alojada en Neon.
+- Las compras y los pagos son simulados.
+- Debido al alojamiento gratuito, la primera carga puede tardar unos segundos adicionales después de un periodo de inactividad.
